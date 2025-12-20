@@ -9,6 +9,12 @@ import { executeDirector } from "./commands/director.ts";
 import { executeImprove } from "./commands/improve.ts";
 import { executeAsk } from "./commands/ask.ts";
 import { executeValidate } from "./commands/validate.ts";
+import {
+  executeCollapse,
+  executeCollapseAll,
+  executeExpand,
+  executeExpandAll,
+} from "./commands/file_ref.ts";
 
 /**
  * 設定を取得
@@ -68,6 +74,38 @@ export async function main(denops: Denops): Promise<void> {
     },
 
     /**
+     * ファイル参照展開コマンド
+     * カーソル行のファイル参照を展開
+     */
+    async expand(): Promise<void> {
+      await executeExpand(denops);
+    },
+
+    /**
+     * ファイル参照折りたたみコマンド
+     * カーソル位置の展開を折りたたむ
+     */
+    async collapse(): Promise<void> {
+      await executeCollapse(denops);
+    },
+
+    /**
+     * 全ファイル参照展開コマンド
+     * バッファ内の全ファイル参照を展開
+     */
+    async expandAll(): Promise<void> {
+      await executeExpandAll(denops);
+    },
+
+    /**
+     * 全ファイル参照折りたたみコマンド
+     * バッファ内の全展開を折りたたむ（保存時同期）
+     */
+    async collapseAll(): Promise<void> {
+      await executeCollapseAll(denops);
+    },
+
+    /**
      * 健全性チェック
      * プラグインが正常に動作しているか確認
      */
@@ -118,6 +156,12 @@ export async function main(denops: Denops): Promise<void> {
     command! -nargs=+ StoryAsk call denops#request('storyteller', 'ask', [<q-args>])
     command! StoryValidate call denops#request('storyteller', 'validate', [])
     command! StoryHealth echo denops#request('storyteller', 'health', [])
+
+    " ファイル参照展開コマンド
+    command! StorytellerExpand call denops#request('storyteller', 'expand', [])
+    command! StorytellerCollapse call denops#request('storyteller', 'collapse', [])
+    command! StorytellerExpandAll call denops#request('storyteller', 'expandAll', [])
+    command! StorytellerCollapseAll call denops#request('storyteller', 'collapseAll', [])
   `);
 
   // 起動メッセージ

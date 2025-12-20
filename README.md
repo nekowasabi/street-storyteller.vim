@@ -64,6 +64,8 @@ vim.g.storyteller_no_default_keymaps = 0
 
 ## Commands
 
+### AI-Powered Commands
+
 | Command | Description |
 |---------|-------------|
 | `:StoryDirector` | Analyze project and get recommendations |
@@ -71,6 +73,39 @@ vim.g.storyteller_no_default_keymaps = 0
 | `:StoryAsk {question}` | Ask a question with context |
 | `:StoryValidate` | Run consistency check on current file |
 | `:StoryHealth` | Check plugin health status |
+
+### File Reference Expansion Commands (v1.4)
+
+| Command | Description |
+|---------|-------------|
+| `:StorytellerExpand` | Expand file reference at cursor |
+| `:StorytellerCollapse` | Collapse expanded section at cursor |
+| `:StorytellerExpandAll` | Expand all file references in buffer |
+| `:StorytellerCollapseAll` | Collapse all and save to referenced files |
+
+#### How File Reference Expansion Works
+
+1. **Expand**: When cursor is on `{ file: "./desc.md" }`, expands inline with markers
+2. **Edit**: Edit the content directly in the buffer (shown as comments)
+3. **Save**: On `:StorytellerCollapse` or `:StorytellerCollapseAll`, saves to referenced file
+
+```typescript
+// Before expansion
+const character = {
+  description: { file: "./desc.md" },
+  traits: ["優しい"],
+};
+
+// After :StorytellerExpand
+const character = {
+  description: { file: "./desc.md" },
+// ─── 📄 ./desc.md (storyteller:expand) ─────────
+// シンデレラは心優しい娘で、
+// 継母と義姉たちに虐げられながらも...
+// ─── 📄 end (storyteller:expand) ────────────────
+  traits: ["優しい"],
+};
+```
 
 ## Default Key Mappings
 
@@ -82,6 +117,15 @@ Available in Markdown files (disable with `g:storyteller_no_default_keymaps = 1`
 | `<Leader>si` | `:StoryImprove` | Improve text (normal/visual) |
 | `<Leader>sa` | `:StoryAsk ` | Ask question (awaits input) |
 | `<Leader>sv` | `:StoryValidate` | Validate current file |
+
+Available in TypeScript files:
+
+| Key | Command | Description |
+|-----|---------|-------------|
+| `<Leader>se` | `:StorytellerExpand` | Expand file reference at cursor |
+| `<Leader>sc` | `:StorytellerCollapse` | Collapse expanded section |
+| `<Leader>sE` | `:StorytellerExpandAll` | Expand all file references |
+| `<Leader>sC` | `:StorytellerCollapseAll` | Collapse all and save |
 
 ## Floating Window Controls
 
@@ -96,11 +140,18 @@ Available in Markdown files (disable with `g:storyteller_no_default_keymaps = 1`
 Custom key mappings:
 
 ```lua
+-- AI commands
 vim.keymap.set("n", "<Leader>sd", "<Plug>(storyteller-director)")
 vim.keymap.set("n", "<Leader>sv", "<Plug>(storyteller-validate)")
 vim.keymap.set("v", "<Leader>si", "<Plug>(storyteller-improve)")
 vim.keymap.set("n", "<Leader>si", "<Plug>(storyteller-improve)")
 vim.keymap.set("n", "<Leader>sa", "<Plug>(storyteller-ask)")
+
+-- File reference expansion (TypeScript files)
+vim.keymap.set("n", "<Leader>se", "<Plug>(storyteller-expand)")
+vim.keymap.set("n", "<Leader>sc", "<Plug>(storyteller-collapse)")
+vim.keymap.set("n", "<Leader>sE", "<Plug>(storyteller-expand-all)")
+vim.keymap.set("n", "<Leader>sC", "<Plug>(storyteller-collapse-all)")
 ```
 
 ## License

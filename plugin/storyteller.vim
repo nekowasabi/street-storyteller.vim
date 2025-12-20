@@ -37,6 +37,12 @@ vnoremap <silent> <Plug>(storyteller-improve) :'<,'>StoryImprove<CR>
 nnoremap <silent> <Plug>(storyteller-improve) :StoryImprove<CR>
 nnoremap <Plug>(storyteller-ask) :StoryAsk<Space>
 
+" ファイル参照展開Plugマッピング
+nnoremap <silent> <Plug>(storyteller-expand) :StorytellerExpand<CR>
+nnoremap <silent> <Plug>(storyteller-collapse) :StorytellerCollapse<CR>
+nnoremap <silent> <Plug>(storyteller-expand-all) :StorytellerExpandAll<CR>
+nnoremap <silent> <Plug>(storyteller-collapse-all) :StorytellerCollapseAll<CR>
+
 " デフォルトキーマッピング（g:storyteller_no_default_keymaps で無効化可能）
 if !get(g:, 'storyteller_no_default_keymaps', 0)
   " Markdownファイルでのみ有効
@@ -47,6 +53,15 @@ if !get(g:, 'storyteller_no_default_keymaps', 0)
     autocmd FileType markdown vmap <buffer> <Leader>si <Plug>(storyteller-improve)
     autocmd FileType markdown nmap <buffer> <Leader>si <Plug>(storyteller-improve)
     autocmd FileType markdown nmap <buffer> <Leader>sa <Plug>(storyteller-ask)
+  augroup END
+
+  " TypeScriptファイルでのファイル参照展開
+  augroup storyteller_fileref_keymaps
+    autocmd!
+    autocmd FileType typescript nmap <buffer> <Leader>se <Plug>(storyteller-expand)
+    autocmd FileType typescript nmap <buffer> <Leader>sc <Plug>(storyteller-collapse)
+    autocmd FileType typescript nmap <buffer> <Leader>sE <Plug>(storyteller-expand-all)
+    autocmd FileType typescript nmap <buffer> <Leader>sC <Plug>(storyteller-collapse-all)
   augroup END
 endif
 
