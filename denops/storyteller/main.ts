@@ -164,6 +164,4 @@ export async function main(denops: Denops): Promise<void> {
     command! StorytellerCollapseAll call denops#request('storyteller', 'collapseAll', [])
   `);
 
-  // 起動メッセージ
-  console.log("[storyteller] Plugin loaded successfully");
 }
